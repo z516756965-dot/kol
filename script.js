@@ -143,7 +143,7 @@ const posterTemplates = [
               <div style="width: 1168px; height: 1280px; left: 1260px; top: 292px; position: absolute; background: white; border-radius: 70px"></div>
               <div style="width: 1060px; height: 1028px; left: 101px; top: 339px; position: absolute; background: #FFF6E1; border-radius: 34px"></div>
               <div class="poster3-activity-badge-bg" style="width: 360px; height: 78px; left: 775px; top: 339px; position: absolute; background: #E98B4A; border-radius: 0 0 0 18px"></div>
-              <div contenteditable="true" class="poster3-activity-badge-text" style="width: 360px; height: 78px; left: 775px; top: 339px; position: absolute; text-align: center; color: white; font-size: 42px; font-family: MiSans; font-weight: 700; line-height: 78px; white-space: nowrap; word-wrap: normal">6月重磅福利活动</div>
+              <div contenteditable="true" class="poster3-activity-badge-text" style="width: 360px; height: 78px; left: 775px; top: 339px; position: absolute; text-align: center; color: white; font-size: 42px; font-family: MiSans; font-weight: 500; line-height: 78px; white-space: nowrap; word-wrap: normal">6月重磅福利活动</div>
               <div style="width: 61.28px; height: 59.81px; left: 70px; top: 880.33px; position: absolute; background: white; border-radius: 50%"></div>
               <div style="width: 61.28px; height: 59.81px; left: 1130.72px; top: 880.33px; position: absolute; background: white; border-radius: 50%"></div>
               <div style="width: 940px; height: 0; left: 160px; top: 910px; position: absolute; border-top: 7px dashed #F1D9B6"></div>
@@ -301,6 +301,8 @@ const POSTER2_LAYOUT = {
 const WORKSPACE_STORAGE_KEY = 'poster_global_workspace_pro_max';
 const SHARED_GIFT_STORAGE_KEY = 'poster_shared_gifts_pro_max';
 const IMAGE_LAYOUT_VERSION = 'upload-zone-contain-v3';
+const EXPORT_IMAGE_MAX_SIDE = 2400;
+const LIWU_ICON_DATA_URL = `data:image/svg+xml;charset=utf-8,${encodeURIComponent(`<svg width="37" height="42" viewBox="0 0 37 42" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M5.18299 5.372C5.18299 2.40684 7.53502 0 10.4326 0H11.1083C14.0709 0 16.7057 1.44063 18.3764 3.6739C19.2301 2.5307 20.33 1.60446 21.5906 0.96725C22.8512 0.330039 24.2385 -0.000960561 25.6445 0H26.3201C29.2178 0 31.5698 2.40684 31.5698 5.372C31.5698 6.93991 31.1344 8.40369 30.3853 9.64471H30.6765C31.5132 9.64471 32.2171 9.64472 32.791 9.68522C33.3875 9.7315 33.967 9.82696 34.5155 10.0873C35.143 10.3824 35.7 10.825 36.107 11.4007C36.4887 11.9445 36.6328 12.5318 36.695 13.0959C36.7516 13.605 36.7516 14.2125 36.7516 14.8721V15.0225C36.7516 15.6821 36.7516 16.2925 36.695 16.7987C36.6474 17.4071 36.4436 17.9919 36.1042 18.4939C35.7 19.0725 35.143 19.5122 34.5183 19.8072C33.967 20.0676 33.3875 20.1631 32.7938 20.2093C32.2171 20.2498 31.5161 20.2499 30.6765 20.2499H6.07914C5.23953 20.2499 4.53845 20.2498 3.96458 20.2093C3.37059 20.1842 2.78613 20.0479 2.24014 19.8072C1.60916 19.5163 1.06202 19.064 0.651388 18.4939C0.310868 17.9923 0.106055 17.4075 0.0577272 16.7987C0.00911235 16.2061 -0.00881658 15.6113 0.00401529 15.0167V14.8779C0.00401529 14.2183 0.00401524 13.605 0.0605543 13.0959C0.122747 12.5318 0.266922 11.9445 0.651388 11.4007C1.05564 10.825 1.61255 10.3824 2.23731 10.0873C2.78856 9.82696 3.36809 9.7315 3.96175 9.68522C4.53845 9.64472 5.23953 9.64471 6.07914 9.64471H6.37031C5.59361 8.36148 5.18331 6.88144 5.18582 5.372H5.18299ZM11.1083 3.85904H10.4326C10.0408 3.85981 9.66513 4.01945 9.38802 4.30302C9.11091 4.58659 8.9549 4.97097 8.95415 5.372C8.95415 7.73255 10.8199 9.64471 13.1267 9.64471H16.4908V9.36411C16.4893 7.90455 15.922 6.5052 14.9135 5.47313C13.9049 4.44106 12.5374 3.86058 11.1111 3.85904H11.1083ZM23.626 9.64471C25.93 9.64471 27.7986 7.73255 27.7986 5.372C27.7979 4.97047 27.6415 4.58565 27.3638 4.302C27.086 4.01835 26.7097 3.85904 26.3173 3.85904H25.6445C24.2177 3.85981 22.8495 4.43996 21.8403 5.47211C20.8311 6.50426 20.2635 7.90405 20.262 9.36411V9.64182H23.626V9.64471ZM2.89882 22.5063C3.21543 22.5612 3.51509 22.593 3.78931 22.6133C4.45081 22.6625 5.2254 22.6625 6.01129 22.6625H15.736C16.0922 22.6625 16.2731 22.6625 16.3806 22.7753C16.4936 22.8881 16.4936 23.0704 16.4936 23.432V41.356C16.4936 41.4167 16.4456 41.4659 16.3862 41.4659C13.367 41.4659 10.9585 41.4659 9.0644 41.2055C7.1138 40.9365 5.50244 40.3666 4.23031 39.0649C2.95818 37.7631 2.40127 36.1142 2.13836 34.1181C1.88394 32.1828 1.88394 29.7152 1.88394 26.6257V23.3191C1.88394 22.8447 1.88394 22.6104 2.01963 22.4947C2.1525 22.379 2.40127 22.4195 2.89599 22.5063H2.89882ZM21.0139 22.6625C20.6606 22.6625 20.4825 22.6625 20.3722 22.7753C20.2591 22.8881 20.2591 23.0704 20.2591 23.432V41.356C20.2591 41.4167 20.3072 41.4659 20.3666 41.4659C23.3857 41.4659 25.7943 41.4659 27.6884 41.2055C29.639 40.9365 31.2503 40.3666 32.5225 39.0649C33.7946 37.7631 34.3487 36.1142 34.6144 34.1181C34.8688 32.1828 34.8688 29.7152 34.8688 26.6257V23.3191C34.8688 22.8447 34.8688 22.6104 34.7331 22.4947C34.6003 22.379 34.3515 22.4195 33.8568 22.5063C33.5373 22.5612 33.2349 22.593 32.9635 22.6133C32.302 22.6625 31.5274 22.6625 30.7415 22.6625H21.0168H21.0139Z" fill="#D92D30"/></svg>`)}`;
 const sharedGiftData = loadSharedGiftData();
 let posterWorkspaceStates = loadWorkspaceStates();
 
@@ -2378,7 +2380,7 @@ async function downloadPoster() {
     posterContent.style.height = `${currentTemplateConfig.height}px`;
     applyAutoLayoutRules();
 
-    if (document.fonts) await document.fonts.ready;
+    await ensureExportFontsLoaded();
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
     const plainTitle = currentTemplateConfig.title.replace(/[\uD800-\uDBFF][\uDC00-\uDFFF]|[\u2600-\u27FF]|\s/g, '');
@@ -2392,7 +2394,7 @@ async function downloadPoster() {
         `width:${width}px`,
         `height:${height}px`,
         'position:fixed',
-        'left:-100000px',
+        'left:0',
         'top:0',
         `background:${bgColor}`,
         'overflow:hidden',
@@ -2411,46 +2413,132 @@ async function downloadPoster() {
     exportWrapper.appendChild(exportContent);
     document.body.appendChild(exportWrapper);
 
+    await ensureExportFontsLoaded();
     await waitForExportImages(exportWrapper);
     prepareExportClone(exportWrapper);
+    await prepareExportImages(exportWrapper);
+    await waitForExportImages(exportWrapper);
 
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
 
-    // 🌟 这里替换成了 html-to-image 引擎
-    window.htmlToImage.toJpeg(exportWrapper, {
-        quality: 0.95,
-        width: width,
-        height: height,
-        backgroundColor: bgColor,
-        style: {
-            transform: 'none',
-            margin: '0'
-        }
-    }).then(dataUrl => {
+    try {
+        const dataUrl = await renderExportNodeToJpeg(exportWrapper, width, height, bgColor);
+
         const link = document.createElement('a');
         link.download = `${plainTitle}_${Date.now()}.jpg`;
         link.href = dataUrl;
         link.click();
-    }).catch(err => {
+    } catch (err) {
         console.error('导出失败', err);
-        alert('渲染出错，请检查是否有跨域图片或过大的图片。');
-    }).finally(() => {
+        alert(`渲染出错：${err?.message || '请检查是否有跨域图片或过大的图片。'}`);
+    } finally {
         exportWrapper.remove();
-    });
+    }
+}
+
+async function renderExportNodeToJpeg(node, width, height, bgColor) {
+    try {
+        if (!window.html2canvas) {
+            throw new Error('html2canvas 未加载');
+        }
+        const canvas = await window.html2canvas(node, {
+            scale: 1,
+            width,
+            height,
+            windowWidth: width,
+            windowHeight: height,
+            scrollX: 0,
+            scrollY: 0,
+            x: 0,
+            y: 0,
+            useCORS: true,
+            backgroundColor: bgColor,
+            logging: false
+        });
+        return canvas.toDataURL('image/jpeg', 0.95);
+    } catch (primaryErr) {
+        console.warn('html2canvas 导出失败，尝试备用 html-to-image。', primaryErr);
+        if (!window.htmlToImage?.toJpeg) throw primaryErr;
+
+        return await window.htmlToImage.toJpeg(node, {
+            quality: 0.95,
+            pixelRatio: 1,
+            width: width,
+            height: height,
+            backgroundColor: bgColor,
+            style: {
+                transform: 'none',
+                margin: '0'
+            }
+        });
+    }
+}
+
+async function ensureExportFontsLoaded() {
+    if (!document.fonts?.load) return;
+    const weights = [100, 200, 300, 400, 500, 600, 700, 800, 900];
+    const samples = ['火花思维', '5830元', '福利活动'];
+    await Promise.all(weights.flatMap(weight => (
+        samples.map(sample => document.fonts.load(`${weight} 120px MiSans`, sample).catch(() => null))
+    )));
+    await document.fonts.ready;
 }
 
 function waitForExportImages(root) {
     const images = Array.from(root.querySelectorAll('img'));
     if (!images.length) return Promise.resolve();
 
-    return Promise.all(images.map(img => {
-        if (img.complete && img.naturalWidth) return Promise.resolve();
-        return new Promise(resolve => {
-            img.onload = resolve;
-            img.onerror = resolve;
-            setTimeout(resolve, 1800);
-        });
-    }));
+    return Promise.all(images.map(waitForSingleImage));
+}
+
+function waitForSingleImage(img) {
+    if (img.complete && img.naturalWidth) return Promise.resolve();
+    return new Promise(resolve => {
+        img.onload = resolve;
+        img.onerror = resolve;
+        setTimeout(resolve, 1800);
+    });
+}
+
+async function prepareExportImages(root) {
+    const images = Array.from(root.querySelectorAll('img'));
+    for (const img of images) {
+        const src = img.getAttribute('src') || '';
+        const resolvedSrc = img.currentSrc || img.src || src;
+        if (src.includes('liwu.svg') || resolvedSrc.includes('liwu.svg')) {
+            img.src = LIWU_ICON_DATA_URL;
+            await waitForSingleImage(img);
+            continue;
+        }
+        if (img.classList.contains('uploaded-img')) {
+            await rasterizeUploadedImageForExport(img);
+        }
+    }
+}
+
+async function rasterizeUploadedImageForExport(img) {
+    await waitForSingleImage(img);
+
+    const naturalWidth = img.naturalWidth || parseFloat(img.style.width) || 0;
+    const naturalHeight = img.naturalHeight || parseFloat(img.style.height) || 0;
+    if (!naturalWidth || !naturalHeight) return;
+
+    if (!img.style.width) img.style.width = `${naturalWidth}px`;
+    if (!img.style.height) img.style.height = `${naturalHeight}px`;
+
+    const scale = Math.min(1, EXPORT_IMAGE_MAX_SIDE / Math.max(naturalWidth, naturalHeight));
+    const canvas = document.createElement('canvas');
+    canvas.width = Math.max(1, Math.round(naturalWidth * scale));
+    canvas.height = Math.max(1, Math.round(naturalHeight * scale));
+
+    try {
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        img.src = canvas.toDataURL('image/png');
+        await waitForSingleImage(img);
+    } catch (err) {
+        console.warn('导出图片安全转换失败，保留原图继续导出。', err);
+    }
 }
 
 function prepareExportClone(root) {
@@ -2458,6 +2546,7 @@ function prepareExportClone(root) {
     fixPoster2ExportBackground(root);
     fixPoster1DailyPriceExport(root);
     normalizeExportUploadedImages(root);
+    freezeExportTextStyles(root);
 
     root.querySelectorAll('[contenteditable="true"]').forEach(node => {
         node.classList.remove('is-active');
@@ -2477,6 +2566,48 @@ function prepareExportClone(root) {
     root.querySelectorAll('.upload-placeholder').forEach(node => {
         const zone = node.closest('.upload-zone');
         if (!zone || zone.querySelector('.uploaded-img')) node.style.display = 'none';
+    });
+}
+
+function freezeExportTextStyles(root) {
+    root.querySelectorAll('[contenteditable="true"], .poster3-gift-name, .poster3-gift-price, .poster4-gift-name, .poster4-gift-price').forEach(node => {
+        const computed = window.getComputedStyle(node);
+        [
+            'fontFamily',
+            'fontWeight',
+            'fontStyle',
+            'fontSize',
+            'lineHeight',
+            'letterSpacing',
+            'textAlign',
+            'color',
+            'textDecoration',
+            'webkitTextStroke',
+            'webkitTextStrokeColor',
+            'webkitTextStrokeWidth',
+            'paintOrder',
+            'boxSizing',
+            'paddingTop',
+            'paddingRight',
+            'paddingBottom',
+            'paddingLeft',
+            'marginTop',
+            'marginRight',
+            'marginBottom',
+            'marginLeft',
+            'borderTopWidth',
+            'borderRightWidth',
+            'borderBottomWidth',
+            'borderLeftWidth',
+            'borderTopStyle',
+            'borderRightStyle',
+            'borderBottomStyle',
+            'borderLeftStyle',
+            'borderRadius'
+        ].forEach(prop => {
+            if (computed[prop]) node.style[prop] = computed[prop];
+        });
+        node.style.borderColor = 'transparent';
     });
 }
 
