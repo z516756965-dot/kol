@@ -222,9 +222,9 @@ const posterTemplates = [
                 <div contenteditable="true" style="left: 469.94px; top: 692.80px; position: absolute; color: #F98D34; font-size: 232.55px; font-family: MiSans; font-weight: 600; word-wrap: break-word">8180元</div>
                 <div contenteditable="true" style="left: 482.05px; top: 1011px; position: absolute; color: #F98D34; font-size: 106.58px; font-family: MiSans; font-weight: 500; word-wrap: break-word">到手72节课</div>
 
-                <div style="width: 2703px; height: 883px; left: 1918px; top: 470px; position: absolute; background: #C03030; border-radius: 50px"></div>
+                <div style="width: 2703px; height: 883px; left: 1918px; top: 470px; position: absolute; background: var(--accent-red-shadow); border-radius: 50px"></div>
                 <div style="width: 2703px; height: 883px; left: 1918px; top: 450px; position: absolute; background: var(--accent-red-color); border-radius: 50px"></div>
-                <div style="padding-left: 61px; padding-right: 61px; padding-top: 23px; padding-bottom: 23px; left: 1919px; top: 444px; position: absolute; background: #971419; border-top-left-radius: 50px; border-bottom-right-radius: 50px; justify-content: flex-start; align-items: center; gap: 10px; display: inline-flex">
+                <div style="padding-left: 61px; padding-right: 61px; padding-top: 23px; padding-bottom: 23px; left: 1919px; top: 444px; position: absolute; background: var(--accent-red-shadow); border-top-left-radius: 50px; border-bottom-right-radius: 50px; justify-content: flex-start; align-items: center; gap: 10px; display: inline-flex">
                   <div contenteditable="true" style="color: white; font-size: 96.89px; font-family: MiSans; font-weight: 600; word-wrap: break-word">神奇麻麻专属直播间</div>
                 </div>
                 <div style="left: 2000.87px; top: 629px; position: absolute"><span contenteditable="true" style="color: #FCEF89; font-size: 198.63px; font-family: MiSans; font-weight: 600; word-wrap: break-word">96节课</span><span contenteditable="true" style="color: white; font-size: 198.63px; font-family: MiSans; font-weight: 600; word-wrap: break-word"> 最高到手</span></div>
@@ -407,6 +407,8 @@ function loadTemplate(templateId, options = {}) {
     posterContentWrapper.style.setProperty('--main-bg-color', colors.bg);
     posterContentWrapper.style.setProperty('--accent-red-color', colors.red);
     posterContentWrapper.style.setProperty('--accent-yellow-text', colors.yellow);
+    updateDerivedColorVariables();
+    applyPoster4ShadowColor(posterContent);
 
     if(activeTextElement) activeTextElement.classList.remove('is-active');
     activeTextElement = null;
@@ -1594,6 +1596,48 @@ function clearPrizeImageSelection() {
     updateImageScaleControl();
 }
 
+function normalizeHexColor(hex) {
+    const raw = String(hex || '').trim().replace('#', '');
+    if (/^[0-9a-fA-F]{3}$/.test(raw)) return `#${raw.split('').map(ch => ch + ch).join('')}`;
+    if (/^[0-9a-fA-F]{6}$/.test(raw)) return `#${raw}`;
+    return '#D7373C';
+}
+
+function mixHexWithBlack(hex, amount = 0.28) {
+    const normalized = normalizeHexColor(hex).slice(1);
+    const value = parseInt(normalized, 16);
+    const r = (value >> 16) & 255;
+    const g = (value >> 8) & 255;
+    const b = value & 255;
+    const mix = channel => Math.max(0, Math.min(255, Math.round(channel * (1 - amount))));
+    return `#${[mix(r), mix(g), mix(b)].map(channel => channel.toString(16).padStart(2, '0')).join('').toUpperCase()}`;
+}
+
+function updateDerivedColorVariables() {
+    const accentRed = getComputedStyle(posterContentWrapper).getPropertyValue('--accent-red-color').trim()
+        || document.getElementById('color-accent-red')?.value
+        || currentTemplateConfig?.colors?.red
+        || '#D7373C';
+    posterContentWrapper.style.setProperty('--accent-red-shadow', mixHexWithBlack(accentRed, 0.28));
+}
+
+function applyPoster4ShadowColor(root) {
+    if (!root) return;
+    Array.from(root.querySelectorAll('div')).forEach(node => {
+        const style = node.getAttribute('style') || '';
+        const isPoster4TopShadow = style.includes('width: 2703px')
+            && style.includes('height: 883px')
+            && style.includes('left: 1918px')
+            && style.includes('top: 470px');
+        const isPoster4LiveBadge = style.includes('left: 1919px')
+            && style.includes('top: 444px')
+            && style.includes('inline-flex');
+        if (!isPoster4TopShadow && !isPoster4LiveBadge) return;
+        node.style.background = 'var(--accent-red-shadow)';
+        node.style.backgroundColor = 'var(--accent-red-shadow)';
+    });
+}
+
 function updateImageScaleControl() {
     const card = document.getElementById('image-control-card');
     const slider = document.getElementById('image-scale-slider');
@@ -1664,7 +1708,12 @@ document.getElementById('image-scale-slider').addEventListener('change', () => {
 const colorBindings = [ { id: 'color-bg', hexId: 'hex-bg', cssVar: '--main-bg-color' }, { id: 'color-accent-red', hexId: 'hex-accent-red', cssVar: '--accent-red-color' }, { id: 'color-accent-yellow', hexId: 'hex-accent-yellow', cssVar: '--accent-yellow-text' } ];
 colorBindings.forEach(b => {
     const el = document.getElementById(b.id), hexEl = document.getElementById(b.hexId);
-    el.addEventListener('input', (e) => { posterContentWrapper.style.setProperty(b.cssVar, e.target.value); hexEl.innerText = e.target.value.toUpperCase(); });
+    el.addEventListener('input', (e) => {
+        posterContentWrapper.style.setProperty(b.cssVar, e.target.value);
+        hexEl.innerText = e.target.value.toUpperCase();
+        updateDerivedColorVariables();
+        applyPoster4ShadowColor(posterContent);
+    });
     el.addEventListener('change', pushHistory);
 });
 
@@ -2118,6 +2167,8 @@ function applyState(state, options = {}) {
     posterContentWrapper.style.setProperty('--main-bg-color', state.colors.bg);
     posterContentWrapper.style.setProperty('--accent-red-color', state.colors.red);
     posterContentWrapper.style.setProperty('--accent-yellow-text', state.colors.yellow);
+    updateDerivedColorVariables();
+    applyPoster4ShadowColor(posterContent);
     applyAutoLayoutRules();
     
     document.getElementById('btn-undo').disabled = (historyIndex <= 0);
@@ -2379,6 +2430,8 @@ async function downloadPoster() {
     posterContent.style.width = `${currentTemplateConfig.width}px`;
     posterContent.style.height = `${currentTemplateConfig.height}px`;
     applyAutoLayoutRules();
+    updateDerivedColorVariables();
+    applyPoster4ShadowColor(posterContent);
 
     await ensureExportFontsLoaded();
     await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
@@ -2405,11 +2458,13 @@ async function downloadPoster() {
     ].join(';');
     exportWrapper.style.setProperty('--main-bg-color', getComputedStyle(posterContentWrapper).getPropertyValue('--main-bg-color').trim());
     exportWrapper.style.setProperty('--accent-red-color', getComputedStyle(posterContentWrapper).getPropertyValue('--accent-red-color').trim());
+    exportWrapper.style.setProperty('--accent-red-shadow', getComputedStyle(posterContentWrapper).getPropertyValue('--accent-red-shadow').trim());
     exportWrapper.style.setProperty('--accent-yellow-text', getComputedStyle(posterContentWrapper).getPropertyValue('--accent-yellow-text').trim());
 
     const exportContent = document.createElement('div');
     exportContent.style.cssText = `position:absolute;left:0;top:0;width:${width}px;height:${height}px;transform:none;`;
     exportContent.innerHTML = posterContent.innerHTML;
+    applyPoster4ShadowColor(exportContent);
     exportWrapper.appendChild(exportContent);
     document.body.appendChild(exportWrapper);
 
@@ -2625,6 +2680,10 @@ function fixPoster1DailyPriceExport(root) {
         node.style.webkitClipPath = 'none';
         node.style.width = '640px';
         node.style.height = '150px';
+        node.style.boxSizing = 'border-box';
+        node.style.border = '2px solid #ECB56F';
+        node.style.outline = 'none';
+        node.style.boxShadow = 'none';
     });
 }
 
@@ -2658,6 +2717,9 @@ function fixGiftExportBackground(root) {
         card.style.background = '#FFFFFF';
         card.style.backgroundColor = '#FFFFFF';
         card.style.boxShadow = 'none';
+        card.style.boxSizing = 'border-box';
+        card.style.border = '2px solid #F8E1BD';
+        card.style.outline = 'none';
     });
 
     if (currentTemplateId !== 'poster_1' && currentTemplateId !== 'poster_3') return;
